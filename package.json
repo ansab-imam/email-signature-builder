@@ -1,0 +1,15 @@
+{
+  "name": "email-signature-builder",
+  "version": "1.0.0",
+  "description": "Build a clean HTML email signature that works in Gmail, Outlook and Apple Mail.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansab-imam/email-signature-builder.git"
+  },
+  "author": "ansab-imam",
+  "license": "MIT"
+}

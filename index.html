@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Signature Builder</title>
+  <meta name="description" content="Build a clean HTML email signature that works in Gmail, Outlook and Apple Mail.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Email Signature Builder</h1>
+    <p>Fill in your details, copy the signature, paste it into your email settings. Everything runs in your browser.</p>
+  </header>
+
+  <main class="layout">
+    <form id="sig-form" class="panel" novalidate>
+      <section aria-labelledby="you-heading">
+        <h2 id="you-heading">You</h2>
+        <div class="grid">
+          <label class="field"><span>Name</span><input id="name" type="text" autocomplete="name"></label>
+          <label class="field"><span>Job title</span><input id="title" type="text" autocomplete="organization-title"></label>
+          <label class="field"><span>Company</span><input id="company" type="text" autocomplete="organization"></label>
+          <label class="field"><span>Phone</span><input id="phone" type="tel" autocomplete="tel"></label>
+          <label class="field"><span>Email</span><input id="email" type="email" autocomplete="email"></label>
+          <label class="field"><span>Website</span><input id="website" type="text" inputmode="url" placeholder="yourcompany.com"></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="style-heading">
+        <h2 id="style-heading">Look</h2>
+        <div class="grid">
+          <label class="field"><span>Accent colour</span>
+            <span class="color-row"><input id="colorPicker" type="color" aria-label="Pick accent colour"><input id="color" type="text" maxlength="7" aria-label="Accent colour hex code"></span>
+          </label>
+          <label class="field"><span>Logo size (px)</span><input id="logoSize" type="number" min="24" max="200" step="1" inputmode="numeric"></label>
+          <label class="field wide"><span>Logo URL <span class="optional">optional</span></span><input id="logo" type="text" inputmode="url" placeholder="https://yourcompany.com/logo.png"><small>Must be a public link to an image. Email apps block uploaded or embedded images, so a hosted link is the only option that shows up reliably.</small></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="links-heading">
+        <h2 id="links-heading">Links <span class="optional">optional</span></h2>
+        <div class="grid" id="link-fields"></div>
+      </section>
+
+      <section aria-labelledby="extra-heading">
+        <h2 id="extra-heading">Disclaimer <span class="optional">optional</span></h2>
+        <label class="field"><span class="sr-only">Disclaimer</span><textarea id="disclaimer" rows="3" maxlength="600" placeholder="This email and any attachments are confidential…"></textarea></label>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel results" aria-live="polite">
+      <h2>Preview</h2>
+      <p id="error" class="error" hidden></p>
+      <div id="output">
+        <div class="mail-mock">
+          <p class="mail-body">Thanks, speak soon.</p>
+          <div id="preview"></div>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn" id="copy-rich">Copy signature</button>
+          <button type="button" class="btn btn-ghost" id="copy-html">Copy HTML</button>
+          <button type="button" class="btn btn-ghost" id="copy-text">Copy plain text</button>
+        </div>
+        <p id="copy-status" class="muted" role="status"></p>
+        <details class="howto">
+          <summary>Where to paste it</summary>
+          <ul>
+            <li><strong>Gmail:</strong> Settings → See all settings → General → Signature → Create new, then paste.</li>
+            <li><strong>Outlook (web and new Outlook):</strong> Settings → Account → Signatures, then paste.</li>
+            <li><strong>Apple Mail:</strong> Mail → Settings → Signatures, add one, then paste. Untick "Always match my default message font".</li>
+          </ul>
+          <p class="muted">Use <em>Copy signature</em> for these. <em>Copy HTML</em> is for tools that ask for the raw code.</p>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <script src="signature.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
