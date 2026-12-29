@@ -25,6 +25,23 @@ test('makes phone, email and website clickable', () => {
   assert.match(html, /href="https:\/\/northwind.example\/" style="[^"]*">northwind.example</);
 });
 
+test('phone extensions go into the tel: link as ;ext= instead of extra digits', () => {
+  for (const phone of ['+1 212 555 0101 ext. 12', '+1 (212) 555-0101 x12', '+1 212 555 0101 #12', '+1 212 555 0101 Extension 12']) {
+    const html = buildSignature({ ...base, phone });
+    assert.match(html, /href="tel:\+12125550101;ext=12"/, phone);
+    assert.ok(html.includes(`>${phone}</a>`), 'number shown as typed: ' + phone);
+  }
+  assert.match(buildSignature({ ...base, phone: '0800 123 4567' }), /href="tel:08001234567"/);
+  assert.throws(() => buildSignature({ ...base, phone: '12 ext. 345' }), /too short/);
+});
+
+test('accepts an email pasted with its mailto: prefix', () => {
+  const html = buildSignature({ ...base, email: 'MAILTO:sam@northwind.example' });
+  assert.match(html, /href="mailto:sam@northwind.example"[^>]*>sam@northwind.example</);
+  assert.ok(!html.includes('mailto:mailto:'));
+  assert.equal(buildPlainText({ name: 'Sam', email: 'mailto: sam@northwind.example' }), 'Sam\nsam@northwind.example');
+});
+
 test('escapes HTML in every field', () => {
   const html = buildSignature({ name: '<script>alert(1)</script>', company: 'A & B "Co"' });
   assert.ok(!html.includes('<script>'));

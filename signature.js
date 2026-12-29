@@ -34,20 +34,25 @@
     return url.href;
   }
 
+  // Accepts an address pasted with its "mailto:" prefix, e.g. copied from a link.
   function normaliseEmail(value) {
-    const v = clean(value);
+    const v = clean(value).replace(/^mailto:/i, '').trim();
     if (!v) return '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new RangeError('Email address is not valid');
     return v;
   }
 
   // Keeps digits and a leading + for the tel: link; shows the number as typed.
+  // An extension ("ext. 12", "x12", "#12") becomes ";ext=12" (RFC 3966) instead
+  // of being glued onto the number, which would make the link dial the wrong number.
   function telHref(value) {
     const v = clean(value);
     if (!v) return '';
-    const digits = v.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+    const ext = /^(.*\d.*?)\s*(?:extension|ext\.?|x|#)\s*(\d{1,6})\s*$/i.exec(v);
+    const number = ext ? ext[1] : v;
+    const digits = number.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
     if (digits.replace('+', '').length < 5) throw new RangeError('Phone number looks too short');
-    return `tel:${digits}`;
+    return `tel:${digits}${ext ? `;ext=${ext[2]}` : ''}`;
   }
 
   function normaliseColor(value) {

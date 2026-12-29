@@ -9,6 +9,7 @@ A small, dependency-free web app that builds a clean, professional email signatu
 ## Features
 
 - Name, job title, company, phone, email and website, with clickable phone (`tel:`), email (`mailto:`) and website links
+- Phone extensions such as `ext. 12` or `x12` are added to the phone link the standard way (`;ext=12`), so tapping the number dials the right line, and an email pasted with a `mailto:` prefix is cleaned up
 - Accent colour (colour picker or hex code) used for the divider line and links
 - Optional logo from a hosted image URL, with an adjustable width
 - Optional links to LinkedIn, X, Instagram, Facebook, YouTube and a booking page
@@ -69,7 +70,7 @@ Requires Node.js 20 or newer. There are no dependencies to install.
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner and cover the table and inline-style output, clickable phone, email and website links, HTML escaping, empty fields being left out, the logo, link order, the accent colour, the plain-text version, URL handling (including rejecting `javascript:` links) and invalid input.
+Tests use Node's built-in `node:test` runner and cover the table and inline-style output, clickable phone, email and website links, phone extensions and pasted `mailto:` addresses, HTML escaping, empty fields being left out, the logo, link order, the accent colour, the plain-text version, URL handling (including rejecting `javascript:` links) and invalid input.
 
 ## Project structure
 
